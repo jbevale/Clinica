@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Clínica de Estética</title>
+<link rel="stylesheet" href="/estilo.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%237a3d72%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%23e8cfa5%22%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="login-pagina">
+
+  <section class="login-arte">
+    <div class="marca" style="padding:0">
+      <div class="marca-logo">✦</div>
+      <div><b>Clínica de Estética</b><small>Sistema da recepção</small></div>
+    </div>
+    <div style="position:relative;z-index:1">
+      <h2>Sua agenda, seus pacientes e seu estoque em um só lugar.</h2>
+      <p>Acesso exclusivo da equipe de recepção. Os três computadores veem as mesmas informações, em tempo real.</p>
+      <ul>
+        <li><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg> Agendamento sem conflito de horário</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg> Lembrete 24 horas antes de cada consulta</li>
+        <li><svg class="ic" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg> Baixa automática de produtos no estoque</li>
+      </ul>
+    </div>
+    <small style="color:#a88fa2;position:relative;z-index:1">Os pacientes não têm acesso a este sistema.</small>
+  </section>
+
+  <section class="login-lado">
+    <form class="login-caixa" id="formLogin">
+      <h1>Bem-vindo(a) 👋</h1>
+      <p class="sub">Entre com o usuário criado pelo administrador.</p>
+      <div class="erro-form" id="erro"></div>
+      <label class="campo">
+        <span>Usuário</span>
+        <input id="login" name="login" autocomplete="username" required autofocus placeholder="ex.: maria.silva">
+      </label>
+      <label class="campo">
+        <span>Senha</span>
+        <div class="senha-wrap">
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required placeholder="Sua senha">
+          <button type="button" id="verSenha" title="Mostrar senha">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </label>
+      <button class="btn primario" id="botao">Entrar</button>
+      <div class="rodape">Esqueceu a senha? Peça ao administrador para redefinir.</div>
+    </form>
+  </section>
+
+</div>
+
+<script>
+document.getElementById("verSenha").onclick = () => {
+  const s = document.getElementById("senha");
+  s.type = s.type === "password" ? "text" : "password";
+};
+
+document.getElementById("formLogin").onsubmit = async ev => {
+  ev.preventDefault();
+  const botao = document.getElementById("botao");
+  const erro = document.getElementById("erro");
+  botao.disabled = true; botao.textContent = "Entrando...";
+  erro.classList.remove("visivel");
+  try {
+    const resp = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ login: ev.target.login.value, senha: ev.target.senha.value })
+    });
+    const json = await resp.json();
+    if (!resp.ok) throw new Error(json.erro);
+    window.location.href = "/";          // entrou: vai para o sistema
+  } catch (e) {
+    erro.textContent = e.message || "Não foi possível entrar.";
+    erro.classList.add("visivel");
+    ev.target.senha.value = "";
+    ev.target.senha.focus();
+  } finally {
+    botao.disabled = false; botao.textContent = "Entrar";
+  }
+};
+</script>
+</body>
+</html>

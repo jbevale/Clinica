@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica de Estética · Recepção</title>
+<link rel="stylesheet" href="/estilo.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%237a3d72%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%23e8cfa5%22%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app">
+
+  <!-- ============================ MENU LATERAL ============================ -->
+  <aside class="lateral">
+    <div class="marca">
+      <div class="marca-logo">✦</div>
+      <div><b>Clínica de Estética</b><small>Recepção</small></div>
+    </div>
+
+    <nav class="menu" id="menu">
+      <button data-pagina="inicio" class="ativo"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg> Início</button>
+      <button data-pagina="agenda"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg> Agenda</button>
+      <button data-pagina="lembretes"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg> Lembretes 24h <span class="contador" id="contadorMenu" hidden>0</span></button>
+      <button data-pagina="pacientes"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg> Pacientes</button>
+      <button data-pagina="estoque"><svg class="ic" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg> Estoque <span class="contador" id="contadorEstoque" hidden>0</span></button>
+      <button data-pagina="cadastros"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6v4H9zM5 5h4M15 5h4v16H5V5"/><path d="M9 12h6M9 16h4"/></svg> Médicos e procedimentos</button>
+      <button data-pagina="financeiro"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg> Financeiro <span class="contador" id="contadorFinanceiro" hidden>0</span></button>
+      <button data-pagina="relatorios"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Relatórios</button>
+
+      <div id="menuAdmin" hidden>
+        <div class="menu-titulo">Administração</div>
+        <button data-pagina="usuarios"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Usuários</button>
+        <button data-pagina="historico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Histórico de ações</button>
+      </div>
+    </nav>
+
+    <div class="perfil">
+      <div class="avatar" id="avatar">?</div>
+      <div class="perfil-info"><b id="nomeUsuario">...</b><small id="perfilUsuario"></small></div>
+      <button title="Trocar minha senha" onclick="modalMinhaSenha()"><svg class="ic" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M14 9l2 2"/></svg></button>
+      <button title="Sair" onclick="sairDoSistema()"><svg class="ic" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- ============================ CONTEÚDO ============================ -->
+  <div class="conteudo">
+    <header class="topo">
+      <div>
+        <h1 id="tituloPagina">Início</h1>
+        <div class="sub" id="subPagina"></div>
+      </div>
+      <div class="espaco"></div>
+      <div class="relogio"><b id="hora">--:--</b><span id="data"></span></div>
+      <button class="sino" id="sino" title="Lembretes pendentes" onclick="irPara('lembretes')">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+        <span class="ponto" id="pontoSino" hidden>0</span>
+      </button>
+    </header>
+
+    <div class="faixa" id="faixa" onclick="irPara('lembretes')">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span id="textoFaixa"></span>
+      <b>Ver lembretes →</b>
+    </div>
+
+    <main>
+      <!-- Cada <section> é uma página. O conteúdo é montado pelo app.js -->
+
+      <section class="pagina ativa" id="pg-inicio">
+        <div class="numeros" id="numerosInicio"></div>
+        <div class="grade-3">
+          <div class="cartao">
+            <div class="cartao-topo"><h2>Agenda de hoje</h2><div class="espaco"></div>
+              <button class="btn primario pequeno" onclick="modalConsulta()">+ Nova consulta</button></div>
+            <div id="agendaHoje"></div>
+          </div>
+          <div>
+            <div class="cartao">
+              <div class="cartao-topo"><h2>Para contatar</h2><div class="espaco"></div>
+                <button class="btn pequeno" onclick="irPara('lembretes')">Ver todos</button></div>
+              <div id="lembretesInicio"></div>
+            </div>
+            <div class="cartao">
+              <div class="cartao-topo"><h2>Estoque para repor</h2></div>
+              <div id="estoqueInicio"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pagina" id="pg-agenda">
+        <div class="cartao">
+          <div class="cartao-topo">
+            <div class="filtros">
+              <div class="grupo-btn modos" id="modosAgenda">
+                <button data-modo="semana" onclick="mudarModo('semana')">Semana</button>
+                <button data-modo="dia" onclick="mudarModo('dia')">Dia</button>
+                <button data-modo="proximas" onclick="mudarModo('proximas')">Próximas</button>
+              </div>
+              <div class="grupo-btn" id="navAgenda">
+                <button title="Anterior" onclick="mudarDia(-1)"><svg class="ic" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button onclick="mudarDia(0)">Hoje</button>
+                <button title="Próximo" onclick="mudarDia(1)"><svg class="ic" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+              <input type="date" id="filtroData">
+              <select id="filtroMedico"></select>
+              <select id="filtroStatus">
+                <option value="">Todos os status</option>
+                <option value="agendada">Agendadas</option>
+                <option value="realizada">Realizadas</option>
+                <option value="cancelada">Canceladas</option>
+              </select>
+            </div>
+            <div class="espaco"></div>
+            <button class="btn primario" onclick="modalConsulta()">+ Nova consulta</button>
+          </div>
+          <div id="tabelaConsultas"></div>
+        </div>
+      </section>
+
+      <section class="pagina" id="pg-lembretes">
+        <p class="mudo" style="margin-top:0">Consultas que acontecem nas <b>próximas 24 horas</b> e cujo paciente ainda não foi avisado.
+          Ligue ou mande mensagem para confirmar e depois clique em <b>Já contatei</b>. A lista se atualiza sozinha a cada minuto em todos os computadores.</p>
+        <div id="listaLembretes"></div>
+      </section>
+
+      <section class="pagina" id="pg-pacientes">
+        <div class="cartao">
+          <div class="cartao-topo">
+            <div class="busca"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="buscaPaciente" placeholder="Buscar por nome, CPF ou telefone..."></div>
+            <span class="mudo" id="totalPacientes"></span>
+            <div class="espaco"></div>
+            <button class="btn primario" onclick="modalPaciente()">+ Novo paciente</button>
+          </div>
+          <div class="tabela-wrap" id="tabelaPacientes"></div>
+        </div>
+      </section>
+
+      <section class="pagina" id="pg-estoque">
+        <div class="cartao">
+          <div class="cartao-topo">
+            <div class="busca"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="buscaProduto" placeholder="Buscar produto..."></div>
+            <label class="check"><input type="checkbox" id="soRepor"> Só o que precisa repor</label>
+            <div class="espaco"></div>
+            <button class="btn primario" onclick="modalProduto()">+ Novo produto</button>
+          </div>
+          <div class="tabela-wrap" id="tabelaProdutos"></div>
+        </div>
+      </section>
+
+      <section class="pagina" id="pg-cadastros">
+        <div class="grade-2">
+          <div class="cartao">
+            <div class="cartao-topo"><h2>Médicos</h2><div class="espaco"></div>
+              <button class="btn primario pequeno" onclick="modalMedico()">+ Novo médico</button></div>
+            <div class="tabela-wrap" id="tabelaMedicos"></div>
+          </div>
+          <div class="cartao">
+            <div class="cartao-topo"><h2>Procedimentos</h2><div class="espaco"></div>
+              <button class="btn primario pequeno" onclick="modalProcedimento()">+ Novo procedimento</button></div>
+            <p class="mudo" style="margin-top:-6px">Informe quais produtos cada procedimento usa: quando a consulta for marcada como
+              <b>realizada</b>, eles saem do estoque automaticamente.</p>
+            <div class="tabela-wrap" id="tabelaProcedimentos"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pagina" id="pg-financeiro">
+        <div class="cartao nao-imprimir">
+          <div class="cartao-topo" style="margin-bottom:0">
+            <label class="campo" style="flex-direction:row;align-items:center;gap:10px"><span>Mês</span>
+              <input type="month" id="mesFinanceiro" style="width:auto"></label>
+            <div class="espaco"></div>
+            <button class="btn" onclick="window.print()"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg> Imprimir / salvar PDF</button>
+          </div>
+        </div>
+        <div id="conteudoFinanceiro"></div>
+      </section>
+
+      <section class="pagina" id="pg-relatorios">
+        <div class="cartao nao-imprimir">
+          <div class="cartao-topo" style="margin-bottom:0">
+            <label class="campo" style="flex-direction:row;align-items:center;gap:10px"><span>Mês</span>
+              <input type="month" id="mesRelatorio" style="width:auto"></label>
+            <div class="espaco"></div>
+            <button class="btn" onclick="window.print()"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg> Imprimir / salvar PDF</button>
+          </div>
+        </div>
+        <div id="conteudoRelatorio"></div>
+      </section>
+
+      <section class="pagina" id="pg-usuarios">
+        <div class="cartao">
+          <div class="cartao-topo"><h2>Quem pode entrar no sistema</h2><div class="espaco"></div>
+            <button class="btn primario" onclick="modalUsuario()">+ Novo usuário</button></div>
+          <div class="tabela-wrap" id="tabelaUsuarios"></div>
+        </div>
+        <div class="cartao">
+          <div class="cartao-topo"><h2>Backups do banco de dados</h2><span class="sub">cópia automática uma vez por dia</span><div class="espaco"></div>
+            <button class="btn" onclick="fazerBackupAgora()"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg> Fazer backup agora</button></div>
+          <div id="painelBackup"></div>
+        </div>
+      </section>
+
+      <section class="pagina" id="pg-historico">
+        <div class="cartao">
+          <div class="cartao-topo">
+            <div class="busca"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="buscaHistorico" placeholder="Buscar por usuário, ação ou paciente..."></div>
+            <input type="date" id="dataHistorico" style="width:auto">
+            <div class="espaco"></div>
+            <span class="mudo">Últimas 300 ações</span>
+          </div>
+          <div class="tabela-wrap" id="tabelaHistorico"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Janela (modal) usada por todos os formulários -->
+<div class="fundo-modal" id="fundoModal">
+  <form class="modal" id="modal" novalidate>
+    <div class="modal-topo">
+      <h3 id="modalTitulo"></h3>
+      <button type="button" class="icone-btn" onclick="fecharModal()" title="Fechar"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-corpo">
+      <div class="erro-form" id="modalErro"></div>
+      <div id="modalCorpo"></div>
+    </div>
+    <div class="modal-rodape" id="modalRodape"></div>
+  </form>
+</div>
+
+<div class="avisos" id="avisos"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
